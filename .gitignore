@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Original assignment materials — includes real patient data
+# (Patient_Metadata.xlsx, HOA015.mp/.vsk) and the professor's own code.
+# Kept locally for reference, not published in this public repo.
+Project_Files/
