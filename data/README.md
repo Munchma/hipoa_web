@@ -1,12 +1,14 @@
 # Bundled beta dataset
 
-This directory contains the representative HOA015 hip-osteoarthritis dataset
-and its matched HEA164 healthy-control dataset used by the public teaching beta.
+This directory contains the representative HOA015 and HOA046
+hip-osteoarthritis datasets and the HEA123 and HEA164 healthy-control datasets
+used by the public teaching beta. Students can select the HOA and HEA datasets
+independently.
 The application reads the C3D files directly from
 `data/Patient+Healthy Files` on Linux, macOS, and Windows.
 
 `Patient_Metadata.xlsx` is retained as source metadata. The application’s
-current one-patient index is defined in `local_client.py` so the teaching flow
+runtime participant index is defined in `local_client.py` so the teaching flow
 does not depend on spreadsheet parsing during startup.
 
 The files were supplied from a publicly available research gait dataset for

@@ -34,15 +34,19 @@ from report_exports import metrics_to_docx_bytes
 if USE_MOCK:
     from mock_drive import load_mock_patient, MOCK_INDEX, synthesize_raw_waveform
     _INDEX = PatientIndex.from_dict(MOCK_INDEX)
+    _CONTROL_IDS = sorted({row['hea_id'] for row in MOCK_INDEX.values()})
 elif USE_LOCAL:
     from local_client import (load_local_patient, LOCAL_INDEX, get_trial_waveform,
                                list_trials, get_stage1_5_data,
-                               get_local_session_folders)
+                               get_local_session_folders,
+                               list_local_control_ids)
     from mock_drive import synthesize_raw_waveform
     _INDEX = PatientIndex.from_dict(LOCAL_INDEX)
+    _CONTROL_IDS = list_local_control_ids()
 else:
     from drive_client import download_patient_files, load_patient_index_from_drive
     _INDEX = None
+    _CONTROL_IDS = []
 
 
 st.set_page_config(
@@ -483,28 +487,36 @@ def main():
 def render_stage1():
     st.title('Stage 1 — Load Patient Data')
     st.markdown(
-        'Select your assigned patient number below. Only patients with an '
-        'available, indexed dataset are listed. '
+        'Select a Hip OA patient and a healthy comparison participant below. '
+        'Only participants with an available, indexed dataset are listed. '
         'The app will load your pre-operative (M0), post-operative (M6), '
-        'and healthy control (HEA) data sets.'
+        'and selected healthy control (HEA) data sets.'
     )
 
-    col1, col2 = st.columns([2, 1], vertical_alignment='bottom')
+    col1, col2, col3 = st.columns([2, 2, 1], vertical_alignment='bottom')
     with col1:
         pid_input = st.selectbox(
-            'Patient number',
+            'Hip OA patient',
             options=_INDEX.list_patient_ids(),
             index=None,
             placeholder='Choose your assigned patient…',
             key='pid_input',
         )
     with col2:
+        hea_input = st.selectbox(
+            'Healthy control',
+            options=_CONTROL_IDS,
+            index=None,
+            placeholder='Choose a comparison control…',
+            key='hea_input',
+        )
+    with col3:
         load_clicked = st.button(
-            'Load Data', width='stretch', disabled=pid_input is None)
+            'Load Data', width='stretch',
+            disabled=pid_input is None or hea_input is None)
 
     if load_clicked:
         try:
-            hea_id   = _INDEX.get_hea_id(pid_input)
             oa_side  = _INDEX.get_oa_side(pid_input)
             metadata = _INDEX.get_metadata(pid_input)
         except KeyError:
@@ -515,15 +527,16 @@ def render_stage1():
             if USE_MOCK:
                 data = load_mock_patient(pid_input)
             elif USE_LOCAL:
-                data = load_local_patient(pid_input, LOCAL_SPECS_DIR)
+                data = load_local_patient(
+                    pid_input, LOCAL_SPECS_DIR, hea_id=hea_input)
             else:
                 import tempfile
                 tmpdir = tempfile.mkdtemp()
-                data   = download_patient_files(pid_input, hea_id, tmpdir,
+                data   = download_patient_files(pid_input, hea_input, tmpdir,
                                                 progress_cb=st.progress)
 
         st.session_state.patient_id   = pid_input
-        st.session_state.hea_id       = hea_id
+        st.session_state.hea_id       = hea_input
         st.session_state.oa_side      = oa_side
         st.session_state.metadata     = metadata
         st.session_state.patient_data = data
@@ -533,9 +546,13 @@ def render_stage1():
             from mock_drive import get_mock_stage1_5_data
             st.session_state.stage1_5_data = get_mock_stage1_5_data(pid_input)
         elif USE_LOCAL:
-            folders = get_local_session_folders(pid_input, LOCAL_SPECS_DIR)
-            m0_c3d = os.path.join(folders['M0'], 'gait01.c3d')
-            st.session_state.stage1_5_data = get_stage1_5_data(m0_c3d)
+            folders = get_local_session_folders(
+                pid_input, LOCAL_SPECS_DIR, hea_input)
+            m0_trials = list_trials(folders['M0'])
+            st.session_state.stage1_5_data = (
+                get_stage1_5_data(os.path.join(folders['M0'], m0_trials[0]))
+                if m0_trials else {'L': None, 'R': None}
+            )
         else:
             st.session_state.stage1_5_data = None
 
@@ -794,7 +811,8 @@ def _render_stage2_session(session: str, data: dict, oa_side: str):
     # abstract biomechanical variable.
     if USE_LOCAL:
         folder_map = get_local_session_folders(
-            st.session_state.patient_id, LOCAL_SPECS_DIR)
+            st.session_state.patient_id, LOCAL_SPECS_DIR,
+            st.session_state.hea_id)
         trial_names = list_trials(folder_map[session])
     else:
         trial_names = ['Synthetic trial 01', 'Synthetic trial 02']
