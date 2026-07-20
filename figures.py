@@ -151,11 +151,13 @@ def fig_sagittal_hip_lesson(processed: dict, oa_side: str) -> go.Figure:
 
     fig.add_vrect(
         x0=0, x1=60, fillcolor='#ffedd5', opacity=1, line_width=0,
+        layer='below',
         annotation_text='STANCE: foot on ground',
         annotation_position='top left', annotation_font_color='#92400e',
     )
     fig.add_vrect(
         x0=60, x1=100, fillcolor='#dcfce7', opacity=1, line_width=0,
+        layer='below',
         annotation_text='SWING: leg moves forward',
         annotation_position='top right', annotation_font_color='#1e40af',
     )
@@ -175,6 +177,7 @@ def fig_sagittal_hip_lesson(processed: dict, oa_side: str) -> go.Figure:
         legend=dict(
             orientation='h', yanchor='bottom', y=1.02,
             xanchor='right', x=1,
+            font=dict(color='#111827', size=12),
         ),
         margin=dict(l=85, r=30, t=100, b=70),
         hovermode='x unified',

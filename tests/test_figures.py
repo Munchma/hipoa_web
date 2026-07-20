@@ -45,6 +45,11 @@ def test_sagittal_lesson_figure_has_phase_guides(processed):
     assert isinstance(fig, go.Figure)
     assert len(fig.data) == 6
     assert len(fig.layout.shapes) >= 4
+    phase_regions = [shape for shape in fig.layout.shapes
+                     if shape.type == 'rect']
+    assert phase_regions
+    assert all(shape.layer == 'below' for shape in phase_regions)
+    assert fig.layout.legend.font.color == '#111827'
 
 
 def test_loading_literacy_figure_has_bilateral_panels(processed):
