@@ -371,3 +371,22 @@ kept here so they don't get rediscovered the hard way:
   `data/README.md`.
 - Publishing is locally prepared but requires GitHub CLI (`gh`) to complete the
   controlled branch/commit/push workflow from this machine.
+
+---
+
+## 11. Expanded beta catalogue (2026-07-20)
+
+- Stage 1 now uses independent **Hip OA patient** and **Healthy control**
+  dropdowns rather than a hardwired patient-to-control pairing.
+- Bundled selections are HOA015, HOA046, HEA123, and HEA164. All four possible
+  HOA/HEA folder combinations were verified.
+- `Metadata_NEW.xlsx` supersedes the earlier partial metadata workbook and is
+  bundled as `data/Patient_Metadata.xlsx`.
+- HOA046 metadata: operated side R, female, age 60, body mass 56 kg, height
+  1600 mm at M0, BMI 21.9, KL grade 3.
+- HEA123 metadata: male, age 60, body mass 91 kg, height 1740 mm, BMI 30.1.
+- Dataset processing verified 45 HOA046 M0 cycles, 80 HOA046 M6 cycles, and 56
+  HEA123 cycles. Stage 1.5 also produced both side waveforms from HOA046.
+- Stage 1.5 selects the first available M0 C3D instead of assuming `gait01.c3d`;
+  HOA046 begins at `gait03.c3d`.
+- Automated baseline: **54 passing tests**.

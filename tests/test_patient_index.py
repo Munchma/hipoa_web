@@ -5,6 +5,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from patient_index import PatientIndex, validate_patient_id
 from mock_drive import MOCK_INDEX
+from local_client import (LOCAL_INDEX, LOCAL_CONTROLS,
+                          get_local_session_folders,
+                          list_local_control_ids)
 
 
 @pytest.fixture
@@ -56,3 +59,18 @@ def test_from_csv(tmp_path):
     idx = PatientIndex.from_csv(str(csv))
     assert idx.get_hea_id('HOA10') == 'HEA200'
     assert idx.get_oa_side('HOA10') == 'R'
+
+
+def test_expanded_local_catalog_metadata():
+    assert LOCAL_INDEX['HOA046']['oa_side'] == 'R'
+    assert LOCAL_INDEX['HOA046']['sex'] == 'Female'
+    assert LOCAL_INDEX['HOA046']['age'] == 60
+    assert LOCAL_CONTROLS['HEA123']['age'] == 60
+    assert list_local_control_ids() == ['HEA123', 'HEA164']
+
+
+def test_local_folder_selection_uses_independent_control(tmp_path):
+    folders = get_local_session_folders('HOA046', str(tmp_path), 'HEA164')
+    assert folders['M0'].endswith(os.path.join('HOA046', 'HOA046', 'M0', 'gait'))
+    assert folders['M6'].endswith(os.path.join('HOA046', 'HOA046', 'M6', 'gait'))
+    assert folders['HEA'].endswith(os.path.join('HEA164', 'HEA164', 'gait'))

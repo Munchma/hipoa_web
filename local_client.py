@@ -34,6 +34,29 @@ LOCAL_INDEX = {
         'hea_body_mass': 72.0,
         'hea_bmi': 25.8,
     },
+    'HOA046': {
+        'hea_id': 'HEA123',
+        'oa_side': 'R',
+        'sex': 'Female',
+        'age': 60,
+        'bmi': 21.9,
+        'kl_grade': '3',
+        'body_mass': 56.0,
+        'height_mm': 1600,
+        'm0_disturbance': 'D0',
+        'm6_disturbance': 'D0',
+    },
+}
+
+LOCAL_CONTROLS = {
+    'HEA123': {
+        'sex': 'Male', 'age': 60, 'body_mass': 91.0,
+        'height_mm': 1740, 'bmi': 30.1, 'disturbance': 'D3',
+    },
+    'HEA164': {
+        'sex': 'Male', 'age': 26, 'body_mass': 72.0,
+        'height_mm': 1670, 'bmi': 25.8,
+    },
 }
 
 
@@ -41,11 +64,19 @@ def _find_c3d_files(folder: str) -> list:
     return sorted(glob.glob(os.path.join(folder, '*.c3d')))
 
 
-def get_local_session_folders(patient_id: str, data_dir: str) -> dict:
+def list_local_control_ids() -> list[str]:
+    """Return the healthy-control datasets available for independent selection."""
+    return sorted(LOCAL_CONTROLS)
+
+
+def get_local_session_folders(
+        patient_id: str, data_dir: str, hea_id: str | None = None) -> dict:
     """Resolve the representative HOA/HEA folder convention for local mode."""
     if patient_id not in LOCAL_INDEX:
         raise KeyError(f"Patient '{patient_id}' not in LOCAL_INDEX")
-    hea_id = LOCAL_INDEX[patient_id]['hea_id']
+    hea_id = hea_id or LOCAL_INDEX[patient_id]['hea_id']
+    if hea_id not in LOCAL_CONTROLS:
+        raise KeyError(f"Control '{hea_id}' not in LOCAL_CONTROLS")
     patient_root = os.path.join(data_dir, patient_id, patient_id)
     control_root = os.path.join(data_dir, hea_id, hea_id)
     return {
@@ -55,7 +86,8 @@ def get_local_session_folders(patient_id: str, data_dir: str) -> dict:
     }
 
 
-def load_local_patient(patient_id: str, specs_dir: str) -> dict:
+def load_local_patient(
+        patient_id: str, specs_dir: str, hea_id: str | None = None) -> dict:
     """
     Process C3D files from specs_dir for patient_id.
     Returns the same dict structure as mock_drive.load_mock_patient().
@@ -63,7 +95,8 @@ def load_local_patient(patient_id: str, specs_dir: str) -> dict:
     if patient_id not in LOCAL_INDEX:
         raise KeyError(f"Patient '{patient_id}' not in LOCAL_INDEX")
 
-    folders = get_local_session_folders(patient_id, specs_dir)
+    hea_id = hea_id or LOCAL_INDEX[patient_id]['hea_id']
+    folders = get_local_session_folders(patient_id, specs_dir, hea_id)
     missing = [f'{session}: {path}' for session, path in folders.items()
                if not os.path.isdir(path)]
     if missing:
@@ -73,7 +106,7 @@ def load_local_patient(patient_id: str, specs_dir: str) -> dict:
     m0_data  = process_dataset(folders['M0'],  'M0')
     print(f'Processing {patient_id} M6...')
     m6_data  = process_dataset(folders['M6'],  'M6')
-    print(f'Processing HEA...')
+    print(f'Processing {hea_id}...')
     hea_data = process_dataset(folders['HEA'], 'HEA')
 
     # Build synthetic heel-strike arrays from the processed cycle counts

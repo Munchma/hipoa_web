@@ -1,0 +1,770 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+
+<KinematicModel MODEL="PlugInGait" VERSION="2.5">
+
+
+
+  <Parameters>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="Bodymass" PRIOR="65" QUANTITY="mass" READONLY="0" REQUIRED="1" VALUE="56"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="Height" PRIOR="1700" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="1595"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="InterAsisDistance" PRIOR="200" QUANTITY="length" READONLY="0" REQUIRED="0" VALUE="265.684997558594"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftLegLength" PRIOR="800" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="780"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( 0.1288 * LeftLegLength ) - 48.56" HIDDEN="0" NAME="LeftAsisTrocanterDistance" QUANTITY="length" READONLY="0" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftKneeWidth" PRIOR="120" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="97"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftAnkleWidth" PRIOR="100" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="56"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftTibialTorsion" PRIOR="0" QUANTITY="angle" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftSoleDelta" PRIOR="0" QUANTITY="length" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="LeftThighRotation" PRIOR="0" QUANTITY="angle" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="LeftShankRotation" PRIOR="0" QUANTITY="angle" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="LeftStaticPlantFlex" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0.267396658658981"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="LeftStaticRotOff" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="-0.0337534472346306"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="LeftAnkleAbAdd" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftShoulderOffset" PRIOR="50" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="70"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftElbowWidth" PRIOR="80" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="48"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftWristWidth" PRIOR="40" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="54"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="LeftHandThickness" PRIOR="30" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="22"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightLegLength" PRIOR="800" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="790"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( 0.1288 * RightLegLength ) - 48.56" HIDDEN="0" NAME="RightAsisTrocanterDistance" QUANTITY="length" READONLY="0" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightKneeWidth" PRIOR="120" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="96"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightAnkleWidth" PRIOR="100" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="51"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightTibialTorsion" PRIOR="0" QUANTITY="angle" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightSoleDelta" PRIOR="0" QUANTITY="length" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="RightThighRotation" PRIOR="0" QUANTITY="angle" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="RightShankRotation" PRIOR="0" QUANTITY="angle" READONLY="0" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="RightStaticPlantFlex" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0.238673776388168"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="RightStaticRotOff" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="-0.0493319071829319"/>
+
+    <StaticParameter ADVANCED="1" HIDDEN="0" NAME="RightAnkleAbAdd" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightShoulderOffset" PRIOR="50" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="79"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightElbowWidth" PRIOR="80" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="54"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightWristWidth" PRIOR="40" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="50"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="RightHandThickness" PRIOR="30" QUANTITY="length" READONLY="0" REQUIRED="1" VALUE="24"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( LeftLegLength + RightLegLength ) / 2" HIDDEN="1" NAME="MeanLegLength" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( MeanLegLength * 0.115 ) - 15.3" HIDDEN="1" NAME="C" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="1" NAME="Theta" PRIOR="0.5" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0.500000178813934"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="1" NAME="Beta" PRIOR="0.314000010490417" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0.314000427722931"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( InterAsisDistance / 2 ) - ( C * sin( Theta ) )" HIDDEN="1" NAME="HJCy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="1" EXPRESSION="2 * HJCy" HIDDEN="0" NAME="PelvisLength" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( LeftAsisTrocanterDistance * cos( Beta ) ) - ( C * cos( Theta ) * sin( Beta ) )" HIDDEN="1" NAME="LASIx" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( LeftAsisTrocanterDistance * sin( Beta ) ) + ( C * cos( Theta ) * cos( Beta ) )" HIDDEN="1" NAME="LASIz" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( RightAsisTrocanterDistance * cos( Beta ) ) - ( C * cos( Theta ) * sin( Beta ) )" HIDDEN="1" NAME="RASIx" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( RightAsisTrocanterDistance * sin( Beta ) ) + ( C * cos( Theta ) * cos( Beta ) )" HIDDEN="1" NAME="RASIz" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( LASIx + RASIx ) / 2" HIDDEN="1" NAME="ASISx" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="( LASIz + RASIz ) / 2" HIDDEN="1" NAME="ASISz" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="LeftKneeWidth / 2" HIDDEN="1" NAME="LKNEy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="LeftAnkleWidth / 2" HIDDEN="1" NAME="LANKy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="-RightKneeWidth / 2" HIDDEN="1" NAME="RKNEy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="-RightAnkleWidth / 2" HIDDEN="1" NAME="RANKy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="LeftElbowWidth/2" HIDDEN="1" NAME="LELBy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="LeftWristWidth/2" HIDDEN="1" NAME="LWRy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="LeftHandThickness/2" HIDDEN="1" NAME="LFINy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="-RightElbowWidth/2" HIDDEN="1" NAME="RELBy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="-RightWristWidth/2" HIDDEN="1" NAME="RWRy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" EXPRESSION="-RightHandThickness/2" HIDDEN="1" NAME="RFINy" QUANTITY="length" READONLY="1" REQUIRED="0"/>
+
+    <StaticParameter ADVANCED="0" HIDDEN="0" NAME="HeadOffset" PRIOR="0" QUANTITY="angle" READONLY="1" REQUIRED="0" VALUE="0"/>
+
+    <Parameter HIDDEN="1" NAME="HEADy" PRIOR="100" SD="0" VALUE="67.0831756591797"/>
+
+    <Parameter HIDDEN="1" NAME="LBHDx" PRIOR="-200" SD="0" VALUE="-147.325592041016"/>
+
+    <Parameter HIDDEN="1" NAME="BHDy" PRIOR="100" SD="0" VALUE="51.9645690917969"/>
+
+    <Parameter HIDDEN="1" NAME="RBHDx" PRIOR="-200" SD="0" VALUE="-160.122406005859"/>
+
+    <Parameter HIDDEN="1" NAME="HeadOx" PRIOR="0" SD="0" VALUE="0.081875704228878"/>
+
+    <Parameter HIDDEN="1" NAME="HeadOy" PRIOR="0" SD="0" VALUE="0.00682792672887445"/>
+
+    <Parameter HIDDEN="1" NAME="HeadOz" PRIOR="700" SD="0" VALUE="699.99755859375"/>
+
+    <Parameter HIDDEN="1" NAME="C7x" PRIOR="-150" SD="0" VALUE="-190.274627685547"/>
+
+    <Parameter HIDDEN="1" NAME="C7z" PRIOR="100" SD="0" VALUE="87.5915298461914"/>
+
+    <Parameter HIDDEN="1" NAME="T10x" PRIOR="-200" SD="0" VALUE="-228.932510375977"/>
+
+    <Parameter HIDDEN="1" NAME="T10y" PRIOR="0" SD="0" VALUE="-22.1359119415283"/>
+
+    <Parameter HIDDEN="1" NAME="T10z" PRIOR="-100" SD="0" VALUE="-152.0751953125"/>
+
+    <Parameter HIDDEN="1" NAME="STRNz" PRIOR="-150" SD="0" VALUE="-139.631561279297"/>
+
+    <Parameter HIDDEN="1" NAME="RBAKx" PRIOR="-200" SD="0" VALUE="-240.347778320313"/>
+
+    <Parameter HIDDEN="1" NAME="RBAKy" PRIOR="-100" SD="0" VALUE="-69.7759475708008"/>
+
+    <Parameter HIDDEN="1" NAME="RBAKz" PRIOR="0" SD="0" VALUE="-45.8900413513184"/>
+
+    <Parameter HIDDEN="1" NAME="ThorOx" PRIOR="0" SD="0" VALUE="3.5521936416626"/>
+
+    <Parameter HIDDEN="1" NAME="ThorOy" PRIOR="0" SD="0" VALUE="0.00625664927065372"/>
+
+    <Parameter HIDDEN="1" NAME="ThorOz" PRIOR="500" SD="0" VALUE="497.570922851563"/>
+
+    <Parameter HIDDEN="1" NAME="LeftClavicleLength" PRIOR="150" SD="0" VALUE="207.788345336914"/>
+
+    <Parameter HIDDEN="1" NAME="LeftHumerusLength" PRIOR="250" SD="0" VALUE="246.925888061523"/>
+
+    <Parameter HIDDEN="1" NAME="LeftRadiusLength" PRIOR="200" SD="0" VALUE="216.074508666992"/>
+
+    <Parameter HIDDEN="1" NAME="LeftHandLength" PRIOR="100" SD="0" VALUE="74.1918411254883"/>
+
+    <Parameter HIDDEN="1" NAME="LWRx" PRIOR="80" SD="0" VALUE="67.2055282592773"/>
+
+    <Parameter HIDDEN="1" NAME="RightClavicleLength" PRIOR="150" SD="0" VALUE="190.288070678711"/>
+
+    <Parameter HIDDEN="1" NAME="RightHumerusLength" PRIOR="250" SD="0" VALUE="255.586654663086"/>
+
+    <Parameter HIDDEN="1" NAME="RightRadiusLength" PRIOR="200" SD="0" VALUE="208.892730712891"/>
+
+    <Parameter HIDDEN="1" NAME="RightHandLength" PRIOR="100" SD="0" VALUE="88.5192413330078"/>
+
+    <Parameter HIDDEN="1" NAME="RWRx" PRIOR="80" SD="0" VALUE="68.9326171875"/>
+
+    <Parameter HIDDEN="1" NAME="ASISy" PRIOR="100" SD="0" VALUE="132.701034545898"/>
+
+    <Parameter HIDDEN="1" NAME="LPSIx" PRIOR="-150" SD="0" VALUE="-149.82112121582"/>
+
+    <Parameter HIDDEN="1" NAME="LPSIy" PRIOR="50" SD="0" VALUE="54.527717590332"/>
+
+    <Parameter HIDDEN="1" NAME="RPSIx" PRIOR="-150" SD="0" VALUE="-140.27392578125"/>
+
+    <Parameter HIDDEN="1" NAME="RPSIy" PRIOR="-50" SD="0" VALUE="-77.0534362792969"/>
+
+    <Parameter HIDDEN="1" NAME="LeftFemurLength" PRIOR="400" SD="0" VALUE="420.836364746094"/>
+
+    <Parameter HIDDEN="1" NAME="LeftTibiaLength" PRIOR="400" SD="0" VALUE="377.267395019531"/>
+
+    <Parameter HIDDEN="1" NAME="LeftFootLength" PRIOR="150" SD="0" VALUE="161.740005493164"/>
+
+    <Parameter HIDDEN="1" NAME="LTHIy" PRIOR="100" SD="0" VALUE="58.6112251281738"/>
+
+    <Parameter HIDDEN="1" NAME="LTHIz" PRIOR="-200" SD="0" VALUE="-283.269592285156"/>
+
+    <Parameter HIDDEN="1" NAME="LTIBy" PRIOR="50" SD="0" VALUE="57.5375061035156"/>
+
+    <Parameter HIDDEN="1" NAME="LTIBz" PRIOR="-200" SD="0" VALUE="-129.15950012207"/>
+
+    <Parameter HIDDEN="1" NAME="LFOOy" PRIOR="-20" SD="0" VALUE="-11.0683612823486"/>
+
+    <Parameter HIDDEN="1" NAME="LFOOz" PRIOR="-30" SD="0" VALUE="-30.4535312652588"/>
+
+    <Parameter HIDDEN="1" NAME="LHEEx" PRIOR="-30" SD="0" VALUE="-57.3134078979492"/>
+
+    <Parameter HIDDEN="1" NAME="LTOEx" PRIOR="130" SD="0" VALUE="111.679870605469"/>
+
+    <Parameter HIDDEN="1" NAME="RightFemurLength" PRIOR="400" SD="0" VALUE="435.087463378906"/>
+
+    <Parameter HIDDEN="1" NAME="RightTibiaLength" PRIOR="400" SD="0" VALUE="378.628234863281"/>
+
+    <Parameter HIDDEN="1" NAME="RightFootLength" PRIOR="150" SD="0" VALUE="164.005996704102"/>
+
+    <Parameter HIDDEN="1" NAME="RTHIy" PRIOR="-100" SD="0" VALUE="-76.1698455810547"/>
+
+    <Parameter HIDDEN="1" NAME="RTHIz" PRIOR="-200" SD="0" VALUE="-227.254760742188"/>
+
+    <Parameter HIDDEN="1" NAME="RTIBy" PRIOR="-50" SD="0" VALUE="-51.4226951599121"/>
+
+    <Parameter HIDDEN="1" NAME="RTIBz" PRIOR="-200" SD="0" VALUE="-210.854461669922"/>
+
+    <Parameter HIDDEN="1" NAME="RFOOy" PRIOR="20" SD="0" VALUE="14.4979610443115"/>
+
+    <Parameter HIDDEN="1" NAME="RFOOz" PRIOR="-30" SD="0" VALUE="-28.668399810791"/>
+
+    <Parameter HIDDEN="1" NAME="RHEEx" PRIOR="-30" SD="0" VALUE="-50.4516487121582"/>
+
+    <Parameter HIDDEN="1" NAME="RTOEx" PRIOR="130" SD="0" VALUE="120.396911621094"/>
+
+  </Parameters>
+
+
+
+  <Skeleton>
+
+    <Segment BOUNDS="LPSIx -ASISy 0 ASISx ASISy ASISz" CONTEXT="General" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="Pelvis" RGB="192 192 192">
+
+      <JointFree BOUNDS="0 0 0 0 0 0 0 0 0 0 0 0" COVARIANCE="2.46490001678467 0 0 0 0 0  0 2.46490001678467 0 0 0 0  0 0 246.490005493164 0 0 0  0 0 0 1000000 0 0  0 0 0 0 1000000 0  0 0 0 0 0 1000000  " MEAN="0 0 0 0 0 0" NAME="World_Pelvis" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 0" SIGNS="+ + + + + + " T="* * * * * * ">
+
+        <JointTemplate COVARIANCE="2.46490001678467 0 0 0 0 0  0 2.46490001678467 0 0 0 0  0 0 246.490005493164 0 0 0  0 0 0 1000000 0 0  0 0 0 0 1000000 0  0 0 0 0 0 1000000  " MEAN="0 0 0 0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 0 " TPOSE-COVARIANCE="0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  " TPOSE-MEAN="-0.215228348970413 -0.066819965839386 3.06623649597168 165.25617980957 620.00830078125 874.267272949219"/>
+
+      </JointFree>
+
+      <Segment BOUNDS="LBHDx -HEADy -30 0 HEADy 0" CONTEXT="General" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="Head" RGB="192 192 192">
+
+        <JointFree BOUNDS="0 0 0 0 0 0 0 0 0 0 0 0" COVARIANCE="2.46490001678467 0 0 0 0 0  0 2.46490001678467 0 0 0 0  0 0 246.490005493164 0 0 0  0 0 0 1000000 0 0  0 0 0 0 1000000 0  0 0 0 0 0 1000000  " MEAN="0 0 0 0 0 0" NAME="Pelvis_Head" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0.081875704228878 0.00682792672887445 699.99755859375" SIGNS="+ + + + + + " T="* * * * * * ">
+
+          <JointTemplate COVARIANCE="2.46490001678467 0 0 0 0 0  0 2.46490001678467 0 0 0 0  0 0 246.490005493164 0 0 0  0 0 0 1000000 0 0  0 0 0 0 1000000 0  0 0 0 0 0 1000000  " MEAN="0 0 0 0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="HeadOx HeadOy HeadOz" TPOSE-COVARIANCE="0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  " TPOSE-MEAN="0.032092060893774 -0.312424093484879 0.201957955956459 -22.9019775390625 4.1221923828125 -76.4894104003906"/>
+
+        </JointFree>
+
+      </Segment>
+
+      <Segment BOUNDS="T10x -50 T10z 0 50 C7z" CONTEXT="General" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="Thorax" RGB="192 192 192">
+
+        <JointFree BOUNDS="0 0 0 0 0 0 0 0 0 0 0 0" COVARIANCE="2.46490001678467 0 0 0 0 0  0 2.46490001678467 0 0 0 0  0 0 246.490005493164 0 0 0  0 0 0 1000000 0 0  0 0 0 0 1000000 0  0 0 0 0 0 1000000  " MEAN="0 0 0 0 0 0" NAME="Pelvis_Thorax" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="3.5521936416626 0.00625664927065372 497.570922851563" SIGNS="+ + + + + + " T="* * * * * * ">
+
+          <JointTemplate COVARIANCE="2.46490001678467 0 0 0 0 0  0 2.46490001678467 0 0 0 0  0 0 246.490005493164 0 0 0  0 0 0 1000000 0 0  0 0 0 0 1000000 0  0 0 0 0 0 1000000  " MEAN="0 0 0 0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="ThorOx ThorOy ThorOz" TPOSE-COVARIANCE="0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  0 0 0 0 0 0  " TPOSE-MEAN="0.13098107278347 -0.0663201585412025 -0.0705775618553162 16.5537300109863 -18.8878078460693 -106.088668823242"/>
+
+        </JointFree>
+
+        <Segment BOUNDS="-30 0 -30 30 LeftClavicleLength 30" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftClavicle" RGB="255 0 0">
+
+          <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="Thorax_LeftClavicle" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 0" SIGNS="+ + + " T="0 0 * ">
+
+            <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 0" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="0.301421403884888 -0.288403183221817 0.821290373802185"/>
+
+          </JointBall>
+
+          <Segment BOUNDS="-30 -30 -LeftHumerusLength 30 30 0" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftHumerus" RGB="255 0 0">
+
+            <JointHardySpicer AXIS-PAIR="0 0 1 1 0 0" BOUNDS="0 0 0 0" COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" NAME="LeftClavicle_LeftHumerus" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 207.788345336914 0" SIGNS="+ + " T="* * ">
+
+              <JointTemplate COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 LeftClavicleLength 0" TPOSE-COVARIANCE="0 0  0 0  " TPOSE-MEAN="2.62108755111694 -1.1235910654068"/>
+
+            </JointHardySpicer>
+
+            <Segment BOUNDS="-30 -30 -LeftRadiusLength 30 30 0" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftRadius" RGB="255 0 0">
+
+              <JointHardySpicer AXIS-PAIR="0 1 0 0 0 1" BOUNDS="0 0 0 0" COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" NAME="LeftHumerus_LeftRadius" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -246.925888061523" SIGNS="+ + " T="* * ">
+
+                <JointTemplate COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 -LeftHumerusLength" TPOSE-COVARIANCE="0 0  0 0  " TPOSE-MEAN="0.29506504535675 -3.11601710319519"/>
+
+              </JointHardySpicer>
+
+              <Segment BOUNDS="-20 -20 -LeftHandLength 20 20 0" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftHand" RGB="255 0 0">
+
+                <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="LeftRadius_LeftHand" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -216.074508666992" SIGNS="+ + + " T="* * * ">
+
+                  <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 -LeftRadiusLength" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="0.484759628772736 0.571287393569946 -1.82037436962128"/>
+
+                </JointBall>
+
+              </Segment>
+
+            </Segment>
+
+          </Segment>
+
+        </Segment>
+
+        <Segment BOUNDS="-30 -RightClavicleLength -30 30 0 30" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightClavicle" RGB="0 255 0">
+
+          <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="Thorax_RightClavicle" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 0" SIGNS="+ + + " T="0 0 * ">
+
+            <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 0" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="-0.216679587960243 -0.097942553460598 -0.831549227237701"/>
+
+          </JointBall>
+
+          <Segment BOUNDS="-30 -30 -RightHumerusLength 30 30 0" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightHumerus" RGB="0 255 0">
+
+            <JointHardySpicer AXIS-PAIR="0 0 1 1 0 0" BOUNDS="0 0 0 0" COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" NAME="RightClavicle_RightHumerus" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 -190.288070678711 0" SIGNS="+ + " T="* * ">
+
+              <JointTemplate COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 -RightClavicleLength 0" TPOSE-COVARIANCE="0 0  0 0  " TPOSE-MEAN="-2.27313947677612 1.56846821308136"/>
+
+            </JointHardySpicer>
+
+            <Segment BOUNDS="-30 -30 -RightRadiusLength 30 30 0" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightRadius" RGB="0 255 0">
+
+              <JointHardySpicer AXIS-PAIR="0 1 0 0 0 1" BOUNDS="0 0 0 0" COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" NAME="RightHumerus_RightRadius" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -255.586654663086" SIGNS="+ + " T="* * ">
+
+                <JointTemplate COVARIANCE="1.04666662216187 0  0 1.04666662216187  " MEAN="0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 -RightHumerusLength" TPOSE-COVARIANCE="0 0  0 0  " TPOSE-MEAN="0.326738327741623 2.34755063056946"/>
+
+              </JointHardySpicer>
+
+              <Segment BOUNDS="-20 -20 -RightHandLength 20 20 0" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightHand" RGB="0 255 0">
+
+                <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="RightRadius_RightHand" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -208.892730712891" SIGNS="+ + + " T="* * * ">
+
+                  <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 -RightRadiusLength" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="-0.23431870341301 0.222192287445068 0.70979630947113"/>
+
+                </JointBall>
+
+              </Segment>
+
+            </Segment>
+
+          </Segment>
+
+        </Segment>
+
+      </Segment>
+
+      <Segment BOUNDS="-50 -50 -LeftFemurLength 50 50 0" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftFemur" RGB="255 0 0">
+
+        <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="Pelvis_LeftFemur" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 96.8975601196289 0" SIGNS="+ + + " T="* * * ">
+
+          <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 HJCy 0" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="0.0142800761386752 -0.0206457935273647 0.164711594581604"/>
+
+        </JointBall>
+
+        <Segment BOUNDS="-40 -40 -LeftTibiaLength/2 40 40 0" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftTibia" RGB="255 0 0">
+
+          <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="LeftFemur_LeftTibia" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -420.836364746094" SIGNS="+ + + " T="* * * ">
+
+            <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 LeftShankRotation" POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 LeftThighRotation" PRE-POSITION="0 0 -LeftFemurLength" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="-0.0597820021212101 -0.00997438561171293 0.0539224147796631"/>
+
+          </JointBall>
+
+          <Segment BOUNDS="-35 -35 0 35 35 LeftTibiaLength/2" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftTibialTorsioned" RGB="255 0 0">
+
+            <JointDummy NAME="LeftTibia_LeftTibialTorsioned" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -377.267395019531">
+
+              <JointTemplate POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 -LeftTibialTorsion" PRE-POSITION="0 0 -LeftTibiaLength"/>
+
+            </JointDummy>
+
+            <Segment BOUNDS="LHEEx -40 LFOOz LTOEx 40 0" CONTEXT="Left" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="LeftFoot" RGB="255 0 0">
+
+              <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="LeftTibialTorsioned_LeftFoot" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 0" SIGNS="+ + + " T="0 * * ">
+
+                <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 0 " TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="0.0324140600860119 -0.0468659773468971 0.0255783312022686"/>
+
+              </JointBall>
+
+            </Segment>
+
+          </Segment>
+
+        </Segment>
+
+      </Segment>
+
+      <Segment BOUNDS="-50 -50 -RightFemurLength 50 50 0" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightFemur" RGB="0 255 0">
+
+        <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="Pelvis_RightFemur" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 -96.8975601196289 0" SIGNS="+ + + " T="* * * ">
+
+          <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 -HJCy 0" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="0.125453621149063 -0.0873086601495743 -0.436051100492477"/>
+
+        </JointBall>
+
+        <Segment BOUNDS="-40 -40 -RightTibiaLength/2 40 40 0" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightTibia" RGB="0 255 0">
+
+          <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="RightFemur_RightTibia" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -435.087463378906" SIGNS="+ + + " T="* * * ">
+
+            <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 RightShankRotation" POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 RightThighRotation" PRE-POSITION="0 0 -RightFemurLength" TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="-0.0697721764445305 0.169541463255882 -0.0781232491135597"/>
+
+          </JointBall>
+
+          <Segment BOUNDS="-35 -35 0 35 35 RightTibiaLength/2" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightTibialTorsioned" RGB="0 255 0">
+
+            <JointDummy NAME="RightTibia_RightTibialTorsioned" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 -378.628234863281">
+
+              <JointTemplate POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 RightTibialTorsion" PRE-POSITION="0 0 -RightTibiaLength"/>
+
+            </JointDummy>
+
+            <Segment BOUNDS="RHEEx -40 RFOOz RTOEx 40 0" CONTEXT="Right" INERTIA="0 0 0 " MASS="0 " MASS-CENTRE="0 0 0 " NAME="RightFoot" RGB="0 255 0">
+
+              <JointBall BOUNDS="0 0 0 0 0 0" COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" NAME="RightTibialTorsioned_RightFoot" POST-ORIENTATION="0 0 0" POST-POSITION="0 0 0" PRE-ORIENTATION="0 0 0" PRE-POSITION="0 0 0" SIGNS="+ + + " T="0 * * ">
+
+                <JointTemplate COVARIANCE="0.785000026226044 0 0  0 0.785000026226044 0  0 0 0.785000026226044  " MEAN="0 0 0" POST-ORIENTATION="0 0 0 " POST-POSITION="0 0 0 " PRE-ORIENTATION="0 0 0 " PRE-POSITION="0 0 0 " TPOSE-COVARIANCE="0 0 0  0 0 0  0 0 0  " TPOSE-MEAN="-0.0102286180481315 -0.149469658732414 0.244994461536407"/>
+
+              </JointBall>
+
+            </Segment>
+
+          </Segment>
+
+        </Segment>
+
+      </Segment>
+
+    </Segment>
+
+  </Skeleton>
+
+
+
+  <MarkerSet>
+
+    <Markers>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LFHD" POSITION="0 67.0832 0" RADIUS="12.5" RGB="255 170 127" SEGMENT="Head" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 HEADy 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RFHD" POSITION="0 -67.0832 0" RADIUS="12.5" RGB="255 170 127" SEGMENT="Head" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 -HEADy 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LBHD" POSITION="-147.326 51.9646 0" RADIUS="12.5" RGB="0 0 255" SEGMENT="Head" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="LBHDx BHDy 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RBHD" POSITION="-160.122 -51.9646 0" RADIUS="12.5" RGB="0 0 255" SEGMENT="Head" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RBHDx -BHDy 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="C7" POSITION="-190.275 0 87.5915" RADIUS="12.5" RGB="0 0 255" SEGMENT="Thorax" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="C7x 0 C7z"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="T10" POSITION="-228.933 -22.1359 -152.075" RADIUS="12.5" RGB="0 0 255" SEGMENT="Thorax" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="T10x T10y T10z"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="CLAV" POSITION="0 0 0" RADIUS="12.5" RGB="0 0 255" SEGMENT="Thorax" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 0 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="STRN" POSITION="0 0 -139.632" RADIUS="12.5" RGB="0 0 255" SEGMENT="Thorax" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 0 STRNz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RBAK" POSITION="-240.348 -69.7759 -45.89" RADIUS="12.5" RGB="0 0 255" SEGMENT="Thorax" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RBAKx RBAKy RBAKz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LSHO" POSITION="0 207.788 70" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftClavicle" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LeftClavicleLength LeftShoulderOffset"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LELB" POSITION="0 24 -246.926" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftHumerus" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LELBy -LeftHumerusLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LWRA" POSITION="67.2055 27 -216.075" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftRadius" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="LWRx LWRy -LeftRadiusLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LWRB" POSITION="-67.2055 27 -216.075" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftRadius" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="-LWRx LWRy -LeftRadiusLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LFIN" POSITION="0 11 -74.1918" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftHand" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LFINy -LeftHandLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RSHO" POSITION="0 -190.288 79" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightClavicle" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 -RightClavicleLength RightShoulderOffset"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RELB" POSITION="0 -27 -255.587" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightHumerus" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 RELBy -RightHumerusLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RWRA" POSITION="68.9326 -25 -208.893" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightRadius" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RWRx RWRy -RightRadiusLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RWRB" POSITION="-68.9326 -25 -208.893" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightRadius" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="-RWRx RWRy -RightRadiusLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RFIN" POSITION="0 -12 -88.5192" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightHand" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 RFINy -RightHandLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LASI" POSITION="29.0438 132.701 78.611" RADIUS="12.5" RGB="255 0 255" SEGMENT="Pelvis" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="LASIx ASISy LASIz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RASI" POSITION="30.2688 -132.701 79.0089" RADIUS="12.5" RGB="85 170 127" SEGMENT="Pelvis" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RASIx -ASISy RASIz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LPSI" POSITION="-149.821 54.5277 78.8099" RADIUS="12.5" RGB="255 0 255" SEGMENT="Pelvis" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="LPSIx LPSIy ASISz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RPSI" POSITION="-140.274 -77.0534 78.8099" RADIUS="12.5" RGB="85 170 127" SEGMENT="Pelvis" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RPSIx RPSIy ASISz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="50 0 0 0 50 0 0 0 10 " NAME="LTHI" POSITION="0 58.6112 -283.27" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftFemur" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="50 0 0 0 50 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LTHIy LTHIz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="50 0 0 0 50 0 0 0 10 " NAME="LKNE" POSITION="0 48.5 -420.836" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftFemur" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="50 0 0 0 50 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LKNEy -LeftFemurLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LTIB" POSITION="0 57.5375 -129.16" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftTibia" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LTIBy LTIBz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="5 0 0 0 5 0 0 0 5 " NAME="LANK" POSITION="0 28 0" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftTibialTorsioned" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="5 0 0 0 5 0 0 0 5 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 LANKy 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LHEE" POSITION="-57.3134 -11.0684 -30.4535" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftFoot" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="LHEEx LFOOy LFOOz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="LTOE" POSITION="111.68 -11.0684 -30.4535" RADIUS="12.5" RGB="255 0 0" SEGMENT="LeftFoot" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="LTOEx LFOOy LFOOz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="50 0 0 0 50 0 0 0 10 " NAME="RTHI" POSITION="0 -76.1698 -227.255" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightFemur" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="50 0 0 0 50 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 RTHIy RTHIz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="50 0 0 0 50 0 0 0 10 " NAME="RKNE" POSITION="0 -48 -435.087" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightFemur" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="50 0 0 0 50 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 RKNEy -RightFemurLength"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RTIB" POSITION="0 -51.4227 -210.854" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightTibia" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 RTIBy RTIBz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="5 0 0 0 5 0 0 0 5 " NAME="RANK" POSITION="0 -25.5 0" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightTibialTorsioned" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="5 0 0 0 5 0 0 0 5 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="0 RANKy 0"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RHEE" POSITION="-50.4516 14.498 -28.6684" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightFoot" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RHEEx RFOOy RFOOz"/>
+
+      </Marker>
+
+      <Marker COVARIANCE="10 0 0 0 10 0 0 0 10 " NAME="RTOE" POSITION="120.397 14.498 -28.6684" RADIUS="12.5" RGB="0 255 0" SEGMENT="RightFoot" STATUS="required">
+
+        <MarkerTemplate COVARIANCE="10 0 0 0 10 0 0 0 10 " PLACEMENT-COVARIANCE="1 0 0 0 1 0 0 0 1 " POSITION="RTOEx RFOOy RFOOz"/>
+
+      </Marker>
+
+    </Markers>
+
+    <Sticks>
+
+      <Stick MARKER1="LFHD" MARKER2="RFHD" RGB="255 170 127"/>
+
+      <Stick MARKER1="LFHD" MARKER2="LBHD" RGB="255 170 127"/>
+
+      <Stick MARKER1="LFHD" MARKER2="RBHD" RGB="255 170 127"/>
+
+      <Stick MARKER1="RFHD" MARKER2="LBHD" RGB="255 170 127"/>
+
+      <Stick MARKER1="RFHD" MARKER2="RBHD" RGB="255 170 127"/>
+
+      <Stick MARKER1="LBHD" MARKER2="RBHD" RGB="0 0 255"/>
+
+      <Stick MARKER1="C7" MARKER2="T10" RGB="0 0 255"/>
+
+      <Stick MARKER1="C7" MARKER2="CLAV" RGB="0 0 255"/>
+
+      <Stick MARKER1="C7" MARKER2="STRN" RGB="0 0 255"/>
+
+      <Stick MARKER1="C7" MARKER2="RBAK" RGB="0 0 255"/>
+
+      <Stick MARKER1="T10" MARKER2="CLAV" RGB="0 0 255"/>
+
+      <Stick MARKER1="T10" MARKER2="STRN" RGB="0 0 255"/>
+
+      <Stick MARKER1="T10" MARKER2="RBAK" RGB="0 0 255"/>
+
+      <Stick MARKER1="CLAV" MARKER2="STRN" RGB="0 0 255"/>
+
+      <Stick MARKER1="CLAV" MARKER2="LSHO" RGB="255 0 0"/>
+
+      <Stick MARKER1="CLAV" MARKER2="RSHO" RGB="0 255 0"/>
+
+      <Stick MARKER1="LSHO" MARKER2="LELB" RGB="255 0 0"/>
+
+      <Stick MARKER1="LELB" MARKER2="LWRA" RGB="255 0 0"/>
+
+      <Stick MARKER1="LELB" MARKER2="LWRB" RGB="255 0 0"/>
+
+      <Stick MARKER1="LWRA" MARKER2="LWRB" RGB="255 0 0"/>
+
+      <Stick MARKER1="LWRA" MARKER2="LFIN" RGB="255 0 0"/>
+
+      <Stick MARKER1="LWRB" MARKER2="LFIN" RGB="255 0 0"/>
+
+      <Stick MARKER1="RSHO" MARKER2="RELB" RGB="0 255 0"/>
+
+      <Stick MARKER1="RELB" MARKER2="RWRA" RGB="0 255 0"/>
+
+      <Stick MARKER1="RELB" MARKER2="RWRB" RGB="0 255 0"/>
+
+      <Stick MARKER1="RWRA" MARKER2="RWRB" RGB="0 255 0"/>
+
+      <Stick MARKER1="RWRA" MARKER2="RFIN" RGB="0 255 0"/>
+
+      <Stick MARKER1="RWRB" MARKER2="RFIN" RGB="0 255 0"/>
+
+      <Stick MARKER1="LASI" MARKER2="RASI" RGB="85 170 127"/>
+
+      <Stick MARKER1="LASI" MARKER2="LPSI" RGB="255 0 255"/>
+
+      <Stick MARKER1="LASI" MARKER2="RPSI" RGB="85 170 127"/>
+
+      <Stick MARKER1="LASI" MARKER2="LTHI" RGB="255 0 255"/>
+
+      <Stick MARKER1="LASI" MARKER2="LKNE" RGB="255 0 255"/>
+
+      <Stick MARKER1="RASI" MARKER2="LPSI" RGB="85 170 127"/>
+
+      <Stick MARKER1="RASI" MARKER2="RPSI" RGB="85 170 127"/>
+
+      <Stick MARKER1="RASI" MARKER2="RTHI" RGB="85 170 127"/>
+
+      <Stick MARKER1="RASI" MARKER2="RKNE" RGB="85 170 127"/>
+
+      <Stick MARKER1="LPSI" MARKER2="RPSI" RGB="85 170 127"/>
+
+      <Stick MARKER1="LPSI" MARKER2="LKNE" RGB="255 0 255"/>
+
+      <Stick MARKER1="RPSI" MARKER2="RKNE" RGB="85 170 127"/>
+
+      <Stick MARKER1="LTHI" MARKER2="LKNE" RGB="255 0 0"/>
+
+      <Stick MARKER1="LKNE" MARKER2="LTIB" RGB="255 0 0"/>
+
+      <Stick MARKER1="LKNE" MARKER2="LANK" RGB="255 0 0"/>
+
+      <Stick MARKER1="LTIB" MARKER2="LANK" RGB="255 0 0"/>
+
+      <Stick MARKER1="LANK" MARKER2="LHEE" RGB="255 0 0"/>
+
+      <Stick MARKER1="LANK" MARKER2="LTOE" RGB="255 0 0"/>
+
+      <Stick MARKER1="LHEE" MARKER2="LTOE" RGB="255 0 0"/>
+
+      <Stick MARKER1="RTHI" MARKER2="RKNE" RGB="0 255 0"/>
+
+      <Stick MARKER1="RKNE" MARKER2="RTIB" RGB="0 255 0"/>
+
+      <Stick MARKER1="RKNE" MARKER2="RANK" RGB="0 255 0"/>
+
+      <Stick MARKER1="RTIB" MARKER2="RANK" RGB="0 255 0"/>
+
+      <Stick MARKER1="RANK" MARKER2="RHEE" RGB="0 255 0"/>
+
+      <Stick MARKER1="RANK" MARKER2="RTOE" RGB="0 255 0"/>
+
+      <Stick MARKER1="RHEE" MARKER2="RTOE" RGB="0 255 0"/>
+
+    </Sticks>
+
+  </MarkerSet>
+
+
+
+  <Alignment/>
+
+
+
+</KinematicModel>
+
