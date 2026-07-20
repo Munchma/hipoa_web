@@ -35,6 +35,11 @@ def test_unknown_patient_raises(idx):
         idx.get_hea_id('HOA99')
 
 
+def test_list_patient_ids_comes_from_catalog(idx):
+    assert idx.list_patient_ids() == [
+        'HOA01', 'HOA02', 'HOA03', 'HOA04', 'HOA05']
+
+
 def test_validate_format():
     assert validate_patient_id('HOA01')   is True
     assert validate_patient_id('HOA112')  is True

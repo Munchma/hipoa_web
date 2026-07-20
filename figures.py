@@ -122,6 +122,80 @@ def fig_hip_kinematics(processed: dict, oa_side: str, reference_cycles) -> go.Fi
     return _layout_defaults(fig, f'Affected Hip Kinematics — {v["side"]} Side (Mean ± 1 SD)')
 
 
+def fig_sagittal_hip_lesson(processed: dict, oa_side: str) -> go.Figure:
+    """Focused sagittal-angle figure for the guided Stage 3A lesson."""
+    var = f'{oa_side}HipAngles'
+    fig = go.Figure()
+    for session in ('HEA', 'M0', 'M6'):
+        ds = processed.get(session, {})
+        if var not in ds:
+            continue
+        mean = ds[var]['mean'][:, 0]
+        sd = ds[var]['sd'][:, 0]
+        color = COLOURS[session]
+        fig.add_trace(go.Scatter(
+            x=np.concatenate([GC, GC[::-1]]),
+            y=np.concatenate([mean + sd, (mean - sd)[::-1]]),
+            fill='toself', fillcolor=_hex_to_rgba(color, 0.14),
+            line=dict(width=0), showlegend=False, hoverinfo='skip',
+        ))
+        fig.add_trace(go.Scatter(
+            x=GC, y=mean, mode='lines',
+            line=dict(color=color, width=3),
+            name=LABELS[session],
+            hovertemplate=(
+                '%{x:.0f}% gait cycle<br>%{y:.1f}°<extra>'
+                + LABELS[session] + '</extra>'
+            ),
+        ))
+
+    fig.add_vrect(
+        x0=0, x1=60, fillcolor='#ffedd5', opacity=1, line_width=0,
+        annotation_text='STANCE: foot on ground',
+        annotation_position='top left', annotation_font_color='#92400e',
+    )
+    fig.add_vrect(
+        x0=60, x1=100, fillcolor='#dcfce7', opacity=1, line_width=0,
+        annotation_text='SWING: leg moves forward',
+        annotation_position='top right', annotation_font_color='#1e40af',
+    )
+    fig.add_vline(
+        x=60, line_dash='dash', line_color='#4b5563', line_width=1.5,
+        annotation_text='Approx. toe-off', annotation_position='bottom right',
+    )
+    fig.add_hline(y=0, line_color='#374151', line_width=1.3)
+    fig.update_layout(
+        title=(
+            f'Affected ({oa_side}) Hip Angle — Side View'
+            '<br><sup>Positive = flexion (thigh forward); negative = extension (thigh behind)</sup>'
+        ),
+        height=470, plot_bgcolor='white', paper_bgcolor='white',
+        font=dict(color='#111827', size=13),
+        title_font=dict(color='#0f172a', size=20),
+        legend=dict(
+            orientation='h', yanchor='bottom', y=1.02,
+            xanchor='right', x=1,
+        ),
+        margin=dict(l=85, r=30, t=100, b=70),
+        hovermode='x unified',
+    )
+    fig.update_xaxes(
+        title='One gait cycle (%) — heel strike to the next heel strike',
+        range=[0, 100], dtick=10, showgrid=True, gridcolor='#d1d5db',
+        tickfont=dict(color='#111827', size=12),
+        title_font=dict(color='#111827', size=14),
+        linecolor='#374151', linewidth=1.5, ticks='outside',
+    )
+    fig.update_yaxes(
+        title='Sagittal hip angle (°)', showgrid=True, gridcolor='#d1d5db',
+        tickfont=dict(color='#111827', size=12),
+        title_font=dict(color='#111827', size=14),
+        linecolor='#374151', linewidth=1.5, ticks='outside',
+        zeroline=False,
+    )
+    return fig
+
+
 def fig_hip_kinetics(processed: dict, oa_side: str, reference_cycles) -> go.Figure:
     v        = get_side_vars(oa_side)
     rows_cfg = [
@@ -171,6 +245,39 @@ def fig_grf(processed: dict, oa_side: str, reference_cycles) -> go.Figure:
         fig.update_xaxes(title_text='Gait Cycle (%)', row=row_i, col=col_i)
     fig.update_layout(height=550)
     return _layout_defaults(fig, 'GRF Comparison — Affected vs Unaffected Side (Mean ± 1 SD)')
+
+
+def fig_loading_literacy(processed: dict, oa_side: str) -> go.Figure:
+    """Focused bilateral vertical-GRF comparison for the loading checkpoint."""
+    v = get_side_vars(oa_side)
+    fig = make_subplots(
+        rows=1, cols=2, shared_yaxes=True,
+        subplot_titles=[
+            f'Affected ({v["side"]}) limb',
+            f'Unaffected ({v["opp"]}) limb',
+        ],
+    )
+    for col_i, var in ((1, v['grf']), (2, v['opp_grf'])):
+        for session in ('HEA', 'M0', 'M6'):
+            ds = processed.get(session, {})
+            if var not in ds:
+                continue
+            _add_mean_sd(
+                fig, GC, ds[var]['mean'][:, 2], ds[var]['sd'][:, 2],
+                COLOURS[session], LABELS[session], row=1, col=col_i,
+                showlegend=(col_i == 1),
+            )
+        fig.update_xaxes(title_text='Gait cycle (%)', row=1, col=col_i)
+    fig.update_yaxes(title_text='Vertical force (% body weight)', row=1, col=1)
+    fig.add_hline(
+        y=100, line_dash='dot', line_color='#6b7280', line_width=1.3,
+        annotation_text='100% body weight', annotation_position='top left',
+    )
+    fig.update_layout(height=430)
+    return _layout_defaults(
+        fig,
+        'Loading Literacy — Vertical Ground-Reaction Force (Mean ± 1 SD)',
+    )
 
 
 def fig_com(processed: dict, reference_cycles) -> go.Figure:

@@ -83,6 +83,25 @@ VARIABLES = [
 # Moment channels are stored in N.mm/kg by Vicon — divide by 1000 to get N.m/kg
 MOMENT_CHANNELS = {'RHipMoment', 'LHipMoment', 'RKneeMoment', 'LKneeMoment'}
 
+
+def nanmean_std_without_empty_warnings(stacked):
+    """Return NaN-aware mean/SD while preserving genuinely empty cells.
+
+    GRF channels are expected to be entirely missing during some non-contact
+    portions of the gait cycle. NumPy's nanmean/nanstd correctly return NaN for
+    those cells but also emit warnings that look like processing failures.
+    """
+    stacked = np.asarray(stacked, dtype=float)
+    counts = np.sum(~np.isnan(stacked), axis=0)
+    mean = np.full(stacked.shape[1:], np.nan, dtype=float)
+    np.divide(np.nansum(stacked, axis=0), counts, out=mean, where=counts > 0)
+
+    squared_deviation = (stacked - mean) ** 2
+    variance = np.full(stacked.shape[1:], np.nan, dtype=float)
+    np.divide(np.nansum(squared_deviation, axis=0), counts,
+              out=variance, where=counts > 0)
+    return mean, np.sqrt(variance)
+
 # Colour scheme for figures: green = healthy, red = pre-op, blue = post-op
 COLOURS = {
     'HEA': '#2ca02c',
@@ -286,9 +305,10 @@ def process_dataset(session_folder, label):
             continue
 
         stacked = np.array(cycle_list)    # shape: (n_cycles, 101, 3)
+        mean, sd = nanmean_std_without_empty_warnings(stacked)
         results[var] = {
-            'mean':     np.nanmean(stacked, axis=0),
-            'sd':       np.nanstd(stacked,  axis=0),
+            'mean':     mean,
+            'sd':       sd,
             'n_cycles': len(cycle_list),
         }
 

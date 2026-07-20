@@ -342,3 +342,32 @@ kept here so they don't get rediscovered the hard way:
   (divide by 1000 for N.m/kg), joint powers in W/kg, GRF as %BW, CoM in mm
   (zero-center per session for oscillation plots).
 - The affected side in all real patient data so far is the **right** hip.
+
+---
+
+## 10. Cloud beta update (2026-07-20; supersedes §§7–9 where inconsistent)
+
+- The project is now a GitHub repository at `Munchma/hipoa_web`.
+- GitHub Pages was unpublished and its publishing source was set to `None`;
+  this Python application will instead use Streamlit Community Cloud.
+- The completed teaching flow has been manually exercised through the analysis
+  package, metric guide, PNG downloads, DOCX export, and CSV export.
+- The automated baseline is now **52 passing tests**.
+- The representative public research dataset for HOA015 and matched control
+  HEA164 is bundled under `data/Patient+Healthy Files` (about 68.44 MB total),
+  with `Patient_Metadata.xlsx` retained under `data/`.
+- The app defaults to the bundled cross-platform data path. Local developers
+  can override it with `HIPOA_LOCAL_DATA_DIR` without editing source code.
+- A repository-path processing check produced 30 HOA015 M0 cycles, 34 HOA015
+  M6 cycles, and 42 HEA164 cycles without accessing the original OneDrive
+  folder.
+- Streamlit is pinned to `1.59.2`; select **Python 3.12** in Community Cloud.
+- Kaleido is pinned to `0.2.1` for self-contained PNG rendering in the beta.
+  Plotly reports deprecation warnings for this legacy renderer, so moving to a
+  current Kaleido plus an explicit cloud Chromium dependency is a future
+  maintenance item, not a beta blocker.
+- Before expanding beyond the current professor-facing beta, add the precise
+  originating dataset citation and redistribution statement to
+  `data/README.md`.
+- Publishing is locally prepared but requires GitHub CLI (`gh`) to complete the
+  controlled branch/commit/push workflow from this machine.

@@ -7,7 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 import plotly.graph_objects as go
 from mock_drive import load_mock_patient
 from figures import (
-    get_side_vars, fig_hip_kinematics, fig_hip_kinetics,
+    get_side_vars, fig_hip_kinematics, fig_sagittal_hip_lesson,
+    fig_loading_literacy, fig_hip_kinetics,
     fig_grf, fig_com, figure_to_png_bytes,
 )
 
@@ -37,6 +38,19 @@ def test_get_side_vars_left():
 def test_fig_hip_kinematics_returns_figure(processed):
     fig = fig_hip_kinematics(processed, oa_side='R', reference_cycles=None)
     assert isinstance(fig, go.Figure)
+
+
+def test_sagittal_lesson_figure_has_phase_guides(processed):
+    fig = fig_sagittal_hip_lesson(processed, oa_side='R')
+    assert isinstance(fig, go.Figure)
+    assert len(fig.data) == 6
+    assert len(fig.layout.shapes) >= 4
+
+
+def test_loading_literacy_figure_has_bilateral_panels(processed):
+    fig = fig_loading_literacy(processed, oa_side='R')
+    assert isinstance(fig, go.Figure)
+    assert len(fig.data) == 12
 
 
 def test_fig_hip_kinetics_returns_figure(processed):
