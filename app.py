@@ -258,8 +258,17 @@ def _reset_full_analysis():
     st.session_state.analysis_figures_reviewed = []
     for key in (
             'stage3a_prediction', 'stage3a_conclusion',
-            'stage3b_force_meaning', 'stage3b_symmetry'):
+            'stage3b_force_meaning', 'stage3b_symmetry',
+            'analysis_figure_tabs'):
         st.session_state.pop(key, None)
+
+
+def _record_analysis_figure_tab_visit():
+    """Record the graph selected in the keyed analysis-package tabs."""
+    selected = st.session_state.get('analysis_figure_tabs')
+    reviewed = list(st.session_state.analysis_figures_reviewed)
+    if selected and selected not in reviewed:
+        st.session_state.analysis_figures_reviewed = reviewed + [selected]
 
 
 def _reset_analysis_from_sidebar():
@@ -1631,14 +1640,24 @@ def render_stage3():
     ]
 
     reviewed = list(st.session_state.analysis_figures_reviewed)
+    first_figure_title = FIGS[0][0]
+    if first_figure_title not in reviewed:
+        # The first tab is already visible when the package renders.
+        reviewed.append(first_figure_title)
+        st.session_state.analysis_figures_reviewed = reviewed
     st.warning(
         f'### REVIEW ALL FOUR GRAPH TABS — {len(reviewed)}/4 COMPLETE\n'
         'Open each tab below, inspect its graph, and screenshot or download it '
-        'if needed for your report. In every tab, click **Mark this graph '
-        'reviewed**. The metrics section will appear after all four are marked.'
+        'if needed for your report. Each graph is checked automatically when '
+        'you open its tab. The metrics section will appear after all four tabs '
+        'have been viewed.'
     )
 
-    tabs = st.tabs([title for title, _ in FIGS])
+    tabs = st.tabs(
+        [title for title, _ in FIGS],
+        key='analysis_figure_tabs',
+        on_change=_record_analysis_figure_tab_visit,
+    )
     for tab, (fig_title, fig) in zip(tabs, FIGS):
         with tab:
             st.plotly_chart(fig, width='stretch')
@@ -1657,13 +1676,6 @@ def render_stage3():
                         'Whole-body medio-lateral excursion and vertical '
                         'oscillation across the gait cycle.'),
                 }[fig_title])
-            if fig_title in reviewed:
-                st.success('✓ This graph has been reviewed.')
-            elif st.button(
-                    'Mark this graph reviewed', key=f'review_{fig_title}',
-                    type='primary', width='stretch'):
-                st.session_state.analysis_figures_reviewed = reviewed + [fig_title]
-                st.rerun()
         try:
             png_bytes = figure_to_png_bytes(fig)
             with tab:
@@ -1681,8 +1693,8 @@ def render_stage3():
 
     if len(st.session_state.analysis_figures_reviewed) < len(FIGS):
         st.info(
-            'The metrics section is waiting below. Review and mark all four '
-            'graph tabs to continue.'
+            'The metrics section is waiting below. Make sure you take a look '
+            'at each graph tab before moving ahead.'
         )
         return
 
