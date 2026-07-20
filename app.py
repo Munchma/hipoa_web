@@ -1306,6 +1306,63 @@ def _infer_sample_rate(time):
 
 # ── Stage 3: Full Analysis ─────────────────────────────────────────────────────
 
+def _render_plane_orientation_visual():
+    """Give sagittal-plane context without adding another learning step."""
+    st.markdown(
+        """
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+                    gap:14px;margin:4px 0 16px;padding:14px;border-radius:14px;
+                    background:#f8fafc;border:2px solid #7dd3fc;color:#0f172a">
+          <div style="position:relative;min-height:205px;border-radius:12px;
+                      background:#e0f2fe;overflow:hidden">
+            <svg viewBox="0 0 320 205" role="img"
+                 aria-label="Side view of a person with the sagittal plane highlighted"
+                 style="display:block;width:100%;height:205px">
+              <rect x="67" y="13" width="186" height="178" rx="12"
+                    fill="#38bdf8" fill-opacity="0.25" stroke="#0284c7"
+                    stroke-width="2" stroke-dasharray="7 5"/>
+              <text x="160" y="34" text-anchor="middle" fill="#075985"
+                    font-size="13" font-weight="800">SAGITTAL PLANE</text>
+              <circle cx="160" cy="62" r="19" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/>
+              <path d="M177 59 L187 64 L177 68" fill="none" stroke="#0f172a" stroke-width="3"/>
+              <path d="M158 82 L153 128 M153 94 L130 117 M153 95 L178 113"
+                    fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="153" cy="128" r="6" fill="#0f172a"/>
+              <path d="M153 129 L126 166 L112 184 M154 129 L178 164 L190 183"
+                    fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+              <path d="M143 135 Q112 132 94 150" fill="none" stroke="#9a3412" stroke-width="3"/>
+              <path d="M94 150 L99 140 M94 150 L105 150" fill="none" stroke="#9a3412" stroke-width="3"/>
+              <text x="79" y="169" text-anchor="middle" fill="#7c2d12"
+                    font-size="11" font-weight="800">EXTENSION</text>
+              <path d="M163 134 Q197 130 219 147" fill="none" stroke="#166534" stroke-width="3"/>
+              <path d="M219 147 L208 147 M219 147 L214 137" fill="none" stroke="#166534" stroke-width="3"/>
+              <text x="236" y="166" text-anchor="middle" fill="#14532d"
+                    font-size="11" font-weight="800">FLEXION</text>
+            </svg>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:center;padding:4px 6px">
+            <div style="font-size:0.78rem;font-weight:900;letter-spacing:0.08em;
+                        color:#0369a1;margin-bottom:5px">HOW ARE WE VIEWING THE BODY?</div>
+            <div style="font-size:1.2rem;font-weight:850;margin-bottom:8px">
+              Sagittal plane = side view
+            </div>
+            <div style="line-height:1.5;margin-bottom:10px">
+              Imagine watching someone walk from the side. The sagittal plane
+              divides the body into left and right portions, so it lets us see
+              the thigh move <strong>forward and backward</strong> at the hip.
+            </div>
+            <div style="padding:9px 11px;border-radius:9px;background:#ffffff;
+                        border-left:5px solid #0284c7;line-height:1.45">
+              <strong>On the graph:</strong> positive values indicate flexion
+              (thigh forward); negative values indicate extension (thigh behind).
+            </div>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def _render_sagittal_movement_visual():
     st.markdown(
         """
@@ -1355,6 +1412,7 @@ def _render_stage3a_kinematics_lesson(processed: dict, oa_side: str) -> bool:
 
     with st.expander('Quick movement picture — what does this angle represent?',
                      expanded=True):
+        _render_plane_orientation_visual()
         _render_sagittal_movement_visual()
         st.info(
             '**How this connects to the graph below:** The card colours match '
