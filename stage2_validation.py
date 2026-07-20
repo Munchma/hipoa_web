@@ -1,6 +1,36 @@
 import numpy as np
 
 
+def match_heel_strike_marks(
+    selected_times: list[float],
+    heel_strike_times: np.ndarray,
+    tolerance_seconds: float = 0.12,
+) -> tuple[list[float], list[float]]:
+    """Match student marks to distinct heel strikes within a time buffer.
+
+    Returns (correct_strike_times, incorrect_selected_times). Correct marks are
+    snapped to the true event time so partial-credit feedback can retain them.
+    Each true heel strike can only satisfy one student mark.
+    """
+    available = list(sorted(float(t) for t in heel_strike_times))
+    correct = []
+    incorrect = []
+
+    for mark in selected_times:
+        mark = float(mark)
+        if not available:
+            incorrect.append(mark)
+            continue
+        nearest = min(available, key=lambda strike: abs(strike - mark))
+        if abs(nearest - mark) <= tolerance_seconds + 1e-9:
+            correct.append(nearest)
+            available.remove(nearest)
+        else:
+            incorrect.append(mark)
+
+    return sorted(correct), incorrect
+
+
 def compute_window_width(heel_strike_frames: np.ndarray) -> int:
     """Median inter-strike interval in frames — one gait cycle width."""
     intervals = np.diff(np.sort(heel_strike_frames))
@@ -38,7 +68,8 @@ def validate_window(
     if dist_pct <= 8:
         return False, (
             "You're close — try aligning the left edge of the window precisely "
-            "with one of the heel strike markers (red dashed lines)."
+            "with one of the green heel-strike X marks. Dashed timing guides "
+            "are now shown as an additional hint."
         )
     return False, (
         "The left edge of your window isn't near a heel strike. "

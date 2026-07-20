@@ -3,13 +3,10 @@ Local file client — reads real C3D files from a local specs directory.
 Used when USE_LOCAL = True in app.py for development/trial runs.
 
 Expected directory layout:
-    specs_dir/
-        Patient/
-            M0/gait/*.c3d
-            M6/gait/*.c3d
-        Healthy/
-            gait/*.c3d
-        metadata/Metadata.xlsx
+    data_dir/
+        HOA###/HOA###/M0/gait/*.c3d
+        HOA###/HOA###/M6/gait/*.c3d
+        HEA###/HEA###/gait/*.c3d
 """
 import os
 import glob
@@ -19,22 +16,43 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from gait_analysis_pipeline import process_dataset, VARIABLES
 
-# Patient to HEA mapping for local trial run.
-# HOA055 is the patient whose C3D files live in the specs directory.
+# Patient-to-control mappings available in the configured local data folder.
 LOCAL_INDEX = {
-    'HOA055': {
-        'hea_id':   'HEA130',
+    'HOA015': {
+        'hea_id':   'HEA164',
         'oa_side':  'R',
-        'sex':      'Female',
-        'age':      51,
-        'bmi':      40.3,
-        'kl_grade': '2',
+        'sex':      'Male',
+        'age':      59,
+        'bmi':      26.2,
+        'kl_grade': '3',
+        'body_mass': 73.5,
+        'height_mm': 1670,
+        'm0_disturbance': 'D3',
+        'm6_disturbance': 'D0',
+        'hea_sex': 'Male',
+        'hea_age': 26,
+        'hea_body_mass': 72.0,
+        'hea_bmi': 25.8,
     },
 }
 
 
 def _find_c3d_files(folder: str) -> list:
     return sorted(glob.glob(os.path.join(folder, '*.c3d')))
+
+
+def get_local_session_folders(patient_id: str, data_dir: str) -> dict:
+    """Resolve the representative HOA/HEA folder convention for local mode."""
+    if patient_id not in LOCAL_INDEX:
+        raise KeyError(f"Patient '{patient_id}' not in LOCAL_INDEX")
+    hea_id = LOCAL_INDEX[patient_id]['hea_id']
+    patient_root = os.path.join(data_dir, patient_id, patient_id)
+    control_root = os.path.join(data_dir, hea_id, hea_id)
+    return {
+        'M0': os.path.join(patient_root, 'M0', 'gait'),
+        'M6': os.path.join(patient_root, 'M6', 'gait'),
+        'HEA': os.path.join(control_root, 'gait'),
+    }
 
 
 def load_local_patient(patient_id: str, specs_dir: str) -> dict:
@@ -45,16 +63,18 @@ def load_local_patient(patient_id: str, specs_dir: str) -> dict:
     if patient_id not in LOCAL_INDEX:
         raise KeyError(f"Patient '{patient_id}' not in LOCAL_INDEX")
 
-    m0_folder  = os.path.join(specs_dir, 'Patient', 'M0', 'gait')
-    m6_folder  = os.path.join(specs_dir, 'Patient', 'M6', 'gait')
-    hea_folder = os.path.join(specs_dir, 'Healthy', 'gait')
+    folders = get_local_session_folders(patient_id, specs_dir)
+    missing = [f'{session}: {path}' for session, path in folders.items()
+               if not os.path.isdir(path)]
+    if missing:
+        raise FileNotFoundError('Missing local session folder(s): ' + '; '.join(missing))
 
     print(f'Processing {patient_id} M0...')
-    m0_data  = process_dataset(m0_folder,  'M0')
+    m0_data  = process_dataset(folders['M0'],  'M0')
     print(f'Processing {patient_id} M6...')
-    m6_data  = process_dataset(m6_folder,  'M6')
+    m6_data  = process_dataset(folders['M6'],  'M6')
     print(f'Processing HEA...')
-    hea_data = process_dataset(hea_folder, 'HEA')
+    hea_data = process_dataset(folders['HEA'], 'HEA')
 
     # Build synthetic heel-strike arrays from the processed cycle counts
     # (real HS times are extracted per-trial in _get_trial_data below)
@@ -69,7 +89,7 @@ def load_local_patient(patient_id: str, specs_dir: str) -> dict:
         'M6':           m6_data,
         'HEA':          hea_data,
         'heel_strikes': hs,
-        'body_mass':    LOCAL_INDEX[patient_id].get('bmi', 70.0),
+        'body_mass':    LOCAL_INDEX[patient_id].get('body_mass', 70.0),
     }
 
 

@@ -36,3 +36,7 @@ class PatientIndex:
         row  = self._row(patient_id)
         skip = {'hea_id', 'oa_side'}
         return {k: v for k, v in row.items() if k not in skip}
+
+    def list_patient_ids(self) -> list[str]:
+        """Return the patient IDs actually available in this catalog."""
+        return sorted(str(patient_id) for patient_id in self._df.index)

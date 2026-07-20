@@ -4,7 +4,8 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from stage2_validation import validate_window, compute_window_width
+from stage2_validation import (validate_window, compute_window_width,
+                               match_heel_strike_marks)
 
 HS    = np.array([0, 100, 200, 300, 400])
 TOTAL = 500
@@ -54,3 +55,24 @@ def test_compute_window_width_uneven():
     hs    = np.array([0, 95, 205, 300])
     width = compute_window_width(hs)
     assert width == 95
+
+
+def test_heel_strike_marks_match_within_buffer():
+    correct, incorrect = match_heel_strike_marks(
+        [1.04, 2.12, 3.08], np.array([1.0, 2.0, 3.0]), tolerance_seconds=0.12)
+    assert correct == [1.0, 2.0, 3.0]
+    assert incorrect == []
+
+
+def test_heel_strike_marks_return_partial_credit():
+    correct, incorrect = match_heel_strike_marks(
+        [0.95, 1.5, 3.04], np.array([1.0, 2.0, 3.0]), tolerance_seconds=0.1)
+    assert correct == [1.0, 3.0]
+    assert incorrect == [1.5]
+
+
+def test_one_strike_cannot_match_twice():
+    correct, incorrect = match_heel_strike_marks(
+        [1.0, 1.03], np.array([1.0, 2.0]), tolerance_seconds=0.1)
+    assert correct == [1.0]
+    assert incorrect == [1.03]
